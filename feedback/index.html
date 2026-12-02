@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ספרו לנו איך היה 🌙</title>
+<meta name="description" content="משוב על מדיטציות לילדים לפני השינה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* =========== הגדרות — לעריכה =========== */
+  /* (ההגדרות של הטופס עצמו נמצאות בבלוק CONFIG בסקריפט למטה) */
+  :root{
+    --bg1:#0f1535; --bg2:#1d2457; --card:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.14); --text:#eef0ff; --muted:#aab1dd;
+    --accent:#ffd27a; --accent2:#8fa8ff; --ok:#7fe0b0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Rubik",system-ui,sans-serif; color:var(--text);
+    background:radial-gradient(120% 80% at 80% 0%, #2c3577 0%, transparent 60%),
+               linear-gradient(180deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;
+    padding:max(20px,env(safe-area-inset-top)) 16px 40px;
+    line-height:1.55;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto}
+  header{text-align:center;margin:10px 0 22px}
+  .moon{font-size:56px;display:inline-block;animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  h1{font-size:1.6rem;font-weight:700;margin-top:6px}
+  header p{color:var(--muted);margin-top:6px;font-size:1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px;backdrop-filter:blur(6px)}
+  .q{font-weight:500;font-size:1.05rem;margin-bottom:12px}
+  .q small{color:var(--muted);font-weight:400;font-size:.85rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    flex:1 1 auto;min-width:80px;text-align:center;cursor:pointer;
+    border:1px solid var(--line);border-radius:14px;padding:11px 10px;
+    font:inherit;color:var(--text);background:rgba(255,255,255,.04);
+    transition:.15s;-webkit-tap-highlight-color:transparent;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--accent);color:#1b1f45;border-color:var(--accent);font-weight:500}
+  .faces .chip{font-size:1.9rem;padding:8px 4px;min-width:56px}
+  .faces .chip span{display:block;font-size:.72rem;margin-top:2px}
+  .faces .chip.on span{color:#1b1f45}
+  input[type=text],textarea{
+    width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.18);
+    border:1px solid var(--line);border-radius:14px;padding:12px;outline:none;
+  }
+  input[type=text]:focus,textarea:focus{border-color:var(--accent2)}
+  textarea{min-height:96px;resize:vertical}
+  ::placeholder{color:#8088b8}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  button.send{
+    width:100%;border:0;border-radius:18px;padding:16px;margin-top:6px;
+    font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),#ffb86b);color:#1b1f45;
+    box-shadow:0 8px 24px rgba(255,200,110,.25);
+  }
+  button.send:disabled{opacity:.6}
+  .err{color:#ffb4b4;text-align:center;margin-top:10px;min-height:1.2em;font-size:.95rem}
+  .note{color:var(--muted);text-align:center;font-size:.82rem;margin-top:14px}
+  .thanks{display:none;text-align:center;padding:40px 10px}
+  .thanks .big{font-size:64px}
+  .thanks h2{margin:10px 0 6px}
+  .thanks p{color:var(--muted)}
+  .thanks a{color:var(--accent);text-decoration:none;display:inline-block;margin-top:18px;border:1px solid var(--accent);border-radius:14px;padding:10px 18px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+  <header>
+    <div class="moon">🌙</div>
+    <h1>ספרו לנו איך היה</h1>
+    <p>שתי דקות של משוב עוזרות לי ליצור מדיטציות טובות יותר לילדים</p>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <div class="q">מי ממלא?</div>
+      <div class="chips" data-name="who">
+        <button type="button" class="chip">הורה</button>
+        <button type="button" class="chip">ילד/ה</button>
+        <button type="button" class="chip">גננת / מורה</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">גיל הילד/ה</div>
+      <div class="chips" data-name="age">
+        <button type="button" class="chip">3–4</button>
+        <button type="button" class="chip">5–6</button>
+        <button type="button" class="chip">7–8</button>
+        <button type="button" class="chip">9+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">איזו מדיטציה? <small>(לא חובה)</small></div>
+      <input type="text" name="meditation" placeholder="למשל: אנה אינטופי, שחרור הגוף…">
+    </div>
+
+    <div class="card">
+      <div class="q">עזר להירגע ולהירדם?</div>
+      <div class="chips faces" data-name="helped">
+        <button type="button" class="chip">😴<span>נרדם/ה!</span></button>
+        <button type="button" class="chip">😌<span>נרגע/ה</span></button>
+        <button type="button" class="chip">🙂<span>קצת</span></button>
+        <button type="button" class="chip">😐<span>לא ממש</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">האם תשמעו שוב?</div>
+      <div class="chips" data-name="again">
+        <button type="button" class="chip">כל ערב</button>
+        <button type="button" class="chip">מדי פעם</button>
+        <button type="button" class="chip">כנראה שלא</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">מה אהבתם? מה הייתם משנים? <small>(לא חובה)</small></div>
+      <textarea name="comments" placeholder="קצב, קול, מוזיקה, אורך, נושאים שהייתם רוצים…"></textarea>
+    </div>
+
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+
+    <button class="send" type="submit" id="send">שליחה ✨</button>
+    <div class="err" id="err"></div>
+    <p class="note">לא צריך לכתוב שם או פרטים אישיים 💛</p>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="big">🌟</div>
+    <h2>תודה רבה!</h2>
+    <p>המשוב הגיע. לילה טוב ושינה מתוקה 🌙</p>
+    <a id="back" href="#">חזרה למדיטציות ביוטיוב</a>
+  </div>
+</main>
+
+<script>
+/* =================== CONFIG — לעריכה =================== */
+const CONFIG = {
+  // לאן נשלחות התשובות (דרך FormSubmit.co).
+  // אחרי האישור הראשון במייל, FormSubmit שולח קוד אקראי — אפשר להחליף בו את המייל כאן כדי שהכתובת לא תופיע בקוד.
+  endpoint: "https://formsubmit.co/ajax/amirtishbi@gmail.com",
+  subject: "🌙 משוב חדש על מדיטציה",
+  youtube: "https://www.youtube.com/@amirtishbi",
+  // שאלות חובה (שמות הקבוצות)
+  required: ["helped"]
+};
+/* ======================================================= */
+
+// כוכבים
+const st = document.getElementById('stars');
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.animationDelay = (Math.random() * 4) + 's';
+  st.appendChild(s);
+}
+
+document.getElementById('back').href = CONFIG.youtube;
+
+// בחירת צ'יפים
+const answers = {};
+document.querySelectorAll('.chips').forEach(group => {
+  group.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    group.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    b.classList.add('on');
+    answers[group.dataset.name] = b.innerText.replace(/\s+/g, ' ').trim();
+    document.getElementById('err').textContent = '';
+  });
+});
+
+const labels = { who: "מי ממלא", age: "גיל", helped: "עזר להירדם", again: "ישמעו שוב" };
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById('err'), btn = document.getElementById('send');
+  if (f._honey.value) return; // ספאם
+  for (const r of CONFIG.required) {
+    if (!answers[r]) { err.textContent = 'רק לסמן אם זה עזר להירדם 🙏'; return; }
+  }
+  const payload = {
+    _subject: CONFIG.subject,
+    _template: "table",
+    _captcha: "false"
+  };
+  for (const k in labels) payload[labels[k]] = answers[k] || '—';
+  payload["מדיטציה"] = f.meditation.value.trim() || '—';
+  payload["הערות"] = f.comments.value.trim() || '—';
+
+  btn.disabled = true; btn.textContent = 'שולח…';
+  try {
+    const res = await fetch(CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(res.status);
+    f.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (x) {
+    err.textContent = 'משהו השתבש, אפשר לנסות שוב בעוד רגע';
+    btn.disabled = false; btn.textContent = 'שליחה ✨';
+  }
+});
+</script>
+</body>
+</html>

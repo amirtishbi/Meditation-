@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ספרו לנו איך היה 🌙</title>
-<meta name="description" content="משוב על מדיטציות לילדים לפני השינה">
+<meta name="description" content="משוב על לילה טוב ליער ועל מדיטציות לילדים לפני השינה">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@
   <header>
     <div class="moon">🌙</div>
     <h1>ספרו לנו איך היה</h1>
-    <p>שתי דקות של משוב עוזרות לי ליצור מדיטציות טובות יותר לילדים</p>
+    <p>שתי דקות של משוב עוזרות לי ליצור עוד עולמות לילה טוב לילדים</p>
   </header>
 
   <form id="f" novalidate>
@@ -103,8 +103,16 @@
     </div>
 
     <div class="card">
-      <div class="q">איזו מדיטציה? <small>(לא חובה)</small></div>
-      <input type="text" name="meditation" placeholder="למשל: אנה אינטופי, שחרור הגוף…">
+      <div class="q">מה ניסיתם?</div>
+      <div class="chips" data-name="world">
+        <button type="button" class="chip">🌲 היער</button>
+        <button type="button" class="chip">🌊 הים</button>
+        <button type="button" class="chip">❄️ השלג</button>
+        <button type="button" class="chip">⛰️ ההר</button>
+        <button type="button" class="chip">🦆 האגם</button>
+        <button type="button" class="chip">🎧 מדיטציה ביוטיוב</button>
+      </div>
+      <input type="text" name="meditation" placeholder="משהו נוסף? (לא חובה)" style="margin-top:10px">
     </div>
 
     <div class="card">
@@ -142,7 +150,7 @@
     <div class="big">🌟</div>
     <h2>תודה רבה!</h2>
     <p>המשוב הגיע. לילה טוב ושינה מתוקה 🌙</p>
-    <a id="back" href="#">חזרה למדיטציות ביוטיוב</a>
+    <a id="back" href="#">חזרה ללילה טוב ליער 🌙</a>
   </div>
 </main>
 
@@ -152,8 +160,8 @@ const CONFIG = {
   // לאן נשלחות התשובות (דרך FormSubmit.co).
   // אחרי האישור הראשון במייל, FormSubmit שולח קוד אקראי — אפשר להחליף בו את המייל כאן כדי שהכתובת לא תופיע בקוד.
   endpoint: "https://formsubmit.co/ajax/amirtishbi@gmail.com",
-  subject: "🌙 משוב חדש על מדיטציה",
-  youtube: "https://www.youtube.com/@amirtishbi",
+  subject: "🌙 משוב חדש — לילה טוב ליער",
+  backLink: "https://amirtishbi.github.io/Forest/",
   // שאלות חובה (שמות הקבוצות)
   required: ["helped"]
 };
@@ -170,7 +178,7 @@ for (let i = 0; i < 45; i++) {
   st.appendChild(s);
 }
 
-document.getElementById('back').href = CONFIG.youtube;
+document.getElementById('back').href = CONFIG.backLink;
 
 // בחירת צ'יפים
 const answers = {};
@@ -184,7 +192,7 @@ document.querySelectorAll('.chips').forEach(group => {
   });
 });
 
-const labels = { who: "מי ממלא", age: "גיל", helped: "עזר להירדם", again: "ישמעו שוב" };
+const labels = { who: "מי ממלא", age: "גיל", world: "מה ניסו", helped: "עזר להירדם", again: "ישמעו שוב" };
 
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
@@ -199,7 +207,7 @@ document.getElementById('f').addEventListener('submit', async e => {
     _captcha: "false"
   };
   for (const k in labels) payload[labels[k]] = answers[k] || '—';
-  payload["מדיטציה"] = f.meditation.value.trim() || '—';
+  payload["עוד"] = f.meditation.value.trim() || '—';
   payload["הערות"] = f.comments.value.trim() || '—';
 
   btn.disabled = true; btn.textContent = 'שולח…';
